@@ -1,31 +1,52 @@
 #include "ft_printf.h"
 
+int	ft_handleformat(char value, va_list *list)
+{
+	if (value == 'c')
+		return (ft_putchar(va_arg(*list, int)));
+	else if (value == 's')
+		return (ft_putstr(va_arg(*list, char *)));
+	else if (value == 'p')
+		ft_
+	else if (value == 'd' || value == 'i')
+		return (ft_putnbr_signed(va_arg(*list, int)));
+	else if (value == 'u')
+		return (ft_putnbr_unsigned(va_arg(*list, unsigned int));
+	else if (value == 'x')
+		return (ft_puthex(va_arg(*list, unsigned int), 0));	
+	else if (value == 'X')
+		return (ft_puthex(va_arg(*list, unsigned int), 1));
+	else if (value == '%')
+	else
+	{
+		write(1, "%", 1);
+		write(1, &value, 1);
+		return (2);
+	}
+}
+	// we have to ask the correct function to handle the implementation
+
 int	ft_printf(const char *format, ...)
 {
 	va_list	list;
-	size_t	i;
-	int		state;
 	int		count;
 
-	state = 0;
 	count = 0;
-	while (format[i])
+	va_start(list, format); 
+	while (*format)
 	{
-		if (state == 0)
+		if (*format == '%')
 		{
-			write(1, format + i, 1);
+			format++;
+			count += ft_handleformat(*format, &list);
+		}
+		else
+		{
+			write(1, format, 1);
 			count++;
 		}
-		if (state == 1)
-		{
-			ft_handleformat();
-			state = 0;
-		// only count + 1 when we have a number, otherwise count + 2
-		}
-			// Functie die het juiste getal opstuurt, andere kan de rol vervulle
-			// We moeten een functie die met helper werkt. 
-		if (format[i] == '%')
-			state = 1;
-		i++;
+		format++;
 	}
+	va_end(list);
+	return (count);
 }
