@@ -7,7 +7,7 @@ int	ft_handleformat(char value, va_list *list)
 	else if (value == 's')
 		return (ft_putstr(va_arg(*list, char *)));
 	else if (value == 'p')
-		ft_
+		return (ft_)
 	else if (value == 'd' || value == 'i')
 		return (ft_putnbr_signed(va_arg(*list, int)));
 	else if (value == 'u')
@@ -17,6 +17,7 @@ int	ft_handleformat(char value, va_list *list)
 	else if (value == 'X')
 		return (ft_puthex(va_arg(*list, unsigned int), 1));
 	else if (value == '%')
+		return (ft_putchar(value));
 	else
 	{
 		write(1, "%", 1);
