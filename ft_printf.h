@@ -1,6 +1,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 
 int	ft_putchar(unsigned char c);
 int	ft_putstr(char *str);
