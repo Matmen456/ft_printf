@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfavoree <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/18 14:31:09 by mfavoree          #+#    #+#             */
+/*   Updated: 2026/12/18 16:11:17 by mfavoree         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int	ft_handleformat(char value, va_list *list)
@@ -11,9 +23,9 @@ int	ft_handleformat(char value, va_list *list)
 	else if (value == 'd' || value == 'i')
 		return (ft_putnbr_signed(va_arg(*list, int)));
 	else if (value == 'u')
-		return (ft_putnbr_unsigned(va_arg(*list, unsigned int));
+		return (ft_putnbr_unsigned(va_arg(*list, unsigned int)));
 	else if (value == 'x')
-		return (ft_puthex(va_arg(*list, unsigned int), 0));	
+		return (ft_puthex(va_arg(*list, unsigned int), 0));
 	else if (value == 'X')
 		return (ft_puthex(va_arg(*list, unsigned int), 1));
 	else if (value == '%')
@@ -25,7 +37,6 @@ int	ft_handleformat(char value, va_list *list)
 		return (2);
 	}
 }
-	// we have to ask the correct function to handle the implementation
 
 int	ft_printf(const char *format, ...)
 {
@@ -33,10 +44,10 @@ int	ft_printf(const char *format, ...)
 	int		count;
 
 	count = 0;
-	va_start(list, format); 
+	va_start(list, format);
 	while (*format)
 	{
-		if (*format == '%')
+		if (*format == '%' && format[1] != '\0')
 		{
 			format++;
 			count += ft_handleformat(*format, &list);

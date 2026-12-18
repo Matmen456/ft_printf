@@ -1,14 +1,26 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putptr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfavoree <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/18 14:39:36 by mfavoree          #+#    #+#             */
+/*   Updated: 2026/12/18 14:39:39 by mfavoree         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int	ft_putptr(void *ptr)
 {
-	uintptr_t	number;
+	unsigned long long	number;
 
-	number = (uintptr_t)ptr;
+	number = (unsigned long long)ptr;
 	return (write(1, "0x", 2) + ft_puthex_ull(number));
 }
 
-int	ft_puthex_ull(uintptr_t number)
+int	ft_puthex_ull(unsigned long long number)
 {
 	int					count;
 	char				*base;
