@@ -2,8 +2,13 @@
 #include <limits.h>
 #include "ft_printf.h"
 
+// Two problems: sending back a -1 if write would produce an error, everything has to be adapted
+// to work with this.
+
+// Second problem: does putstr needs to handle a (NULL) when encountering a mistake.
 int	main(void)
 {
+
 	int		output_OG = 0;
 	int		output_FT = 0;
 	int		value = 42;
@@ -24,7 +29,7 @@ int	main(void)
 	ft_printf("OUTPUT FT = %d\n", output_FT);
 
 	ft_printf("\n");
-/*
+
 	/////////////////////////////////
 	//             %c              //
 	/////////////////////////////////
@@ -303,7 +308,6 @@ int	main(void)
 			1, 2, 3, "Hello", "World", 'A', 'B');
 	printf("OUTPUT OG = %d\n", output_OG);
 	ft_printf("OUTPUT FT = %d\n", output_FT);
-*/
 	ft_printf("\n");
 
 	return (0);

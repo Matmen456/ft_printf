@@ -6,7 +6,7 @@
 /*   By: mfavoree <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 14:39:36 by mfavoree          #+#    #+#             */
-/*   Updated: 2026/12/18 14:39:39 by mfavoree         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:45:21 by mfavoree         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	ft_putptr(void *ptr)
 {
 	unsigned long long	number;
 
+	if (ptr == NULL)
+		return (write(1, "(nil)", 5));
 	number = (unsigned long long)ptr;
 	return (write(1, "0x", 2) + ft_puthex_ull(number));
 }
