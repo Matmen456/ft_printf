@@ -7,7 +7,7 @@ int	ft_handleformat(char value, va_list *list)
 	else if (value == 's')
 		return (ft_putstr(va_arg(*list, char *)));
 	else if (value == 'p')
-		return (ft_)
+		return (ft_putptr(va_arg(*list, void *)));
 	else if (value == 'd' || value == 'i')
 		return (ft_putnbr_signed(va_arg(*list, int)));
 	else if (value == 'u')
