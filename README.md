@@ -29,47 +29,40 @@ The project teaches:
 | `%x` / `%X` | Prints a lowercase / uppercase hexadecimal integer |
 | `%%` | Prints a percent sign |
 
-## Implementation
-
-The implementation consists of a format-parsing loop and separate conversion functions.
-
-- **Argument handling:** `va_list` retrieves arguments according to their format specifiers.
-- **Number conversion:** Recursive functions extract and print digits in the correct order.
-- **Hexadecimal conversion:** A lookup table maps values to hexadecimal characters.
-- **Error handling:** Each printing function returns the number of characters written or `-1` on failure. Errors are propagated to `ft_printf()`.
-
-No additional data structures or heap allocation are required.
-
 ## Instructions
 
 **Requirements:** `cc`, `make` and `ar`.
 
-Compile the library:
+**Clone and compile:**
 
 ```bash
+git clone https://github.com/Matmen456/ft_printf.git
+cd ft_printf
 make
 ```
 
 This creates `libftprintf.a` at the root of the repository.
 
-To use it in another C project:
+**Using the library:**
 
-```bash
-cc main.c -L. -lftprintf -o program
-```
-
-Include the header:
+Include `ft_printf.h` in your source file and link the library when compiling:
 
 ```c
 #include "ft_printf.h"
 ```
 
+```bash
+cc main.c -L. -lftprintf -o program
+```
+
+**Makefile commands:**
+
 | Command | Effect |
 |---|---|
-| `make` | Builds the library |
+| `make` | Builds `libftprintf.a` |
 | `make clean` | Removes object files |
 | `make fclean` | Removes object files and the library |
-| `make re` | Rebuilds everything |
+| `make re` | Rebuilds everything from scratch |
 
 ## Resources
 
