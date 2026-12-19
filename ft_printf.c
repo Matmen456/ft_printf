@@ -32,9 +32,9 @@ int	ft_handleformat(char value, va_list *list)
 		return (ft_putchar(value));
 	else
 	{
-		if (write(1, "%", 1) < 0)
+		if (write(1, "%", 1) != 1)
 			return (-1);
-		if (write(1, &value, 1) < 0)
+		if (write(1, &value, 1) != 1)
 			return (-1);
 		return (2);
 	}
