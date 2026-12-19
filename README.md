@@ -29,6 +29,14 @@ The project teaches:
 | `%x` / `%X` | Prints a lowercase / uppercase hexadecimal integer |
 | `%%` | Prints a percent sign |
 
+## Algorithm & Design
+
+The implementation uses a sequential format-parsing loop combined with variadic argument handling through `va_list`. Each format specifier determines how the next argument is retrieved and which conversion function processes it.
+
+Conversions are separated into individual functions to keep parsing and output logic independent. Recursive algorithms are used for decimal and hexadecimal number printing, extracting digits from right to left while producing output in the correct order. Hexadecimal conversion uses a lookup table.
+
+No complex data structures or dynamic memory allocation are required. The implementation relies on `va_list` for argument handling and simple variables for conversion and character counting. Each function returns its number of written characters or `-1` on failure, allowing errors to propagate back to `ft_printf()`.
+
 ## Instructions
 
 **Requirements:** `cc`, `make` and `ar`.
