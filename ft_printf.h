@@ -27,4 +27,3 @@ int	ft_puthex_ull(unsigned long long number);
 int	ft_putptr(void *ptr);
 
 #endif
-

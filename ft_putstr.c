@@ -21,7 +21,8 @@ int	ft_putstr(char *str)
 	i = 0;
 	while (str[i])
 	{
-		write(1, &str[i], 1);
+		if (write(1, &str[i], 1) < 0)
+			return (-1);
 		i++;
 	}
 	return (i);

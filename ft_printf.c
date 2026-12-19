@@ -32,8 +32,10 @@ int	ft_handleformat(char value, va_list *list)
 		return (ft_putchar(value));
 	else
 	{
-		write(1, "%", 1);
-		write(1, &value, 1);
+		if (write(1, "%", 1) < 0)
+			return (-1);
+		if (write(1, &value, 1) < 0)
+			return (-1);
 		return (2);
 	}
 }
@@ -42,23 +44,25 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	list;
 	int		count;
+	int		total;
 
-	count = 0;
+	total = 0;
 	va_start(list, format);
 	while (*format)
 	{
+		count = 0;
 		if (*format == '%' && format[1] != '\0')
 		{
 			format++;
-			count += ft_handleformat(*format, &list);
+			count = ft_handleformat(*format, &list);
 		}
 		else
-		{
-			write(1, format, 1);
-			count++;
-		}
+			count = write(1, format, 1);
+		if (count < 0)
+			return (va_end(list), count);
+		total += count;
 		format++;
 	}
 	va_end(list);
-	return (count);
+	return (total);
 }
