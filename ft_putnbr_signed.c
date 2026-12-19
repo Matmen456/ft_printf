@@ -14,20 +14,28 @@
 
 int	ft_putnbr_signed(int nb)
 {
-	int		count;
-	char	digit;
+	int			count;
+	char		digit;
+	long long	number;
 
+	number = nb;
 	count = 0;
-	if (nb == -2147483648)
-		return (write(1, "-2147483648", 11));
 	if (nb < 0)
 	{
-		count += write(1, "-", 1);
-		nb = -nb;
+		number = -number;
+		if (write(1, "-", 1) != 1)
+			return (-1);
 	}
-	if (nb >= 10)
-		count += ft_putnbr_signed(nb / 10);
-	digit = (nb % 10) + '0';
-	count += write(1, &digit, 1);
+	if (number >= 10)
+		count = ft_putnbr_signed(number / 10);
+	if (count < 0)
+		return (-1);
+	if (nb < 0)
+		count++;
+	digit = (number % 10) + '0';
+	if (write(1, &digit, 1) != 1)
+		return (-1);
+	else
+		count++;
 	return (count);
 }

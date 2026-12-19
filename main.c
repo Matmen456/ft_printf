@@ -2,9 +2,6 @@
 #include <limits.h>
 #include "ft_printf.h"
 
-// Two problems: sending back a -1 if write would produce an error, everything has to be adapted
-// to work with this.
-
 // Second problem: does putstr needs to handle a (NULL) when encountering a mistake.
 int	main(void)
 {

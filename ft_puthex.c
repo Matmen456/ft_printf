@@ -23,7 +23,10 @@ int	ft_puthex(unsigned int nb, int uppercase)
 	else
 		base = "0123456789abcdef";
 	if (nb >= 16)
-		count += ft_puthex(nb / 16, uppercase);
-	count += write(1, base + (nb % 16), 1);
-	return (count);
+		count = ft_puthex(nb / 16, uppercase);
+	if (count < 0)
+		return (-1);
+	if (write(1, base + (nb % 16), 1) != 1)
+		return (-1);
+	return (count + 1);
 }

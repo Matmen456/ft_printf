@@ -18,10 +18,12 @@ int	ft_putptr(void *ptr)
 	int					total;
 
 	if (ptr == NULL)
+	{
 		if (write(1, "(nil)", 5) != 5)
 			return (-1);
 		else
 			return (5);
+	}
 	number = (unsigned long long)ptr;
 	if (write(1, "0x", 2) != 2)
 		return (-1);
@@ -38,7 +40,7 @@ int	ft_puthex_ull(unsigned long long number)
 	char				*base;
 
 	count = 0;
-	base = "0123456789abcdef";		
+	base = "0123456789abcdef";
 	if (number >= 16)
 		count = ft_puthex_ull(number / 16);
 	if (count < 0)
