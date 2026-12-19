@@ -75,7 +75,7 @@ Include the header:
 
 **References**
 - [printf(3) – Linux manual](https://man7.org/linux/man-pages/man3/printf.3.html)
-- 42 Norm / norminette: the coding style checker.
+- [42 Norm / norminette](https://github.com/42School/norminette): the coding style checker.
 - 42 ft_printf subject.
 
 **Use of AI**
